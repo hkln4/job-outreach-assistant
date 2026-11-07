@@ -143,7 +143,7 @@ Enforced by code, not by asking the model nicely:
 - **Ids, URLs and quotes are checked.** Anything the model cites that wasn't fetched or offered is dropped and shown to you.
 - **Every letter sentence is checked** (`app/applications/claims.py`): company claims need a page quote, claims about you need a record quote. Factual-looking sentences are checked even when the model says there's nothing to verify.
 - **Model output is never reused as fact.** Model-written angles are labelled "model framing" and never citable; only verified quotes, code-computed facts (stack from manifests, maturity from the file tree, commit share from git), your own words and verbatim CV text count.
-- **It is measured.** `scripts/hallucination_eval.py` runs the real pipeline on six trap cases (a technology you don't have, an invented "500 users", inflated experience…) and scores each letter by code. It found two real leaks, both fixed.
+- **It is measured.** `scripts/hallucination_eval.py` runs the real pipeline on six trap cases (a technology you don't have, an invented "500 users", inflated experience…) and scores each letter by code. While building it, scripted fake-model cases exposed two paths where an unverified claim could pass the checker; both were fixed. On a real run (Claude Sonnet, 6 cases × 3 runs = 18 letters), no letter fell for a trap. The check is conservative: about 19% of sentences were flagged, all true but not quoted from a record (e.g. "I am a computer engineering graduate"), so flags are for you to review.
 - **Not covered:** a sentence can be backed by a quote and still overstate it. That is why you stay the reviewer.
 
 ### Problems worth knowing about
@@ -166,7 +166,7 @@ Enforced by code, not by asking the model nicely:
 
 ### LinkedIn research (optional)
 
-Off by default. When enabled, a company page gets a card with headcount, recent activity, openings and people worth contacting, via [stickerdaniel/linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server) (`uvx mcp-server-linkedin@latest --login` once). Use a **throwaway account**: LinkedIn's terms forbid automated access. It runs one company per click, reads company pages only, and never messages anyone.
+Off by default. When enabled, a company page gets a card with headcount, recent activity, openings and people worth contacting, via [stickerdaniel/linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server) (`uvx mcp-server-linkedin@latest --login` once). It runs one company per click, reads company pages only, and never messages anyone.
 
 ## Tests
 
