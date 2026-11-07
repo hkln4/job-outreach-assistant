@@ -85,7 +85,7 @@ Open http://127.0.0.1:8000 (localhost only, no login). Tables are created on fir
 | Anything that calls the LLM | `LLM_PROVIDER` + `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` |
 | Sending and reply checks | Gmail OAuth `credentials.json` + `GMAIL_SENDER_ADDRESS`. Publish the OAuth app ("In production"), or the token expires after 7 days. |
 | ATS board search | `SEARCH_API_ENABLED=true` + a Tavily `SEARCH_API_KEY` |
-| LinkedIn research (optional) | `LINKEDIN_RESEARCH_ENABLED=true` + a throwaway account, see [below](#linkedin-research-optional) |
+| LinkedIn research (optional) | `LINKEDIN_RESEARCH_ENABLED=true`; see [below](#linkedin-research-optional) |
 | CV rendering | nothing extra: Typst ships in its wheel and Lato is bundled |
 
 **A first run:** upload your CV → build the profile and answer its questions → set dealbreakers and letter language → approve CV bullets → add companies or postings → review and send from **Today**.
